@@ -61,7 +61,7 @@ of the firm making the shipment, the commodity shipped, and the shipment's
 monetary value. From this, an analyst can calculate the inferred probability of 
 workers in a particular industry shipping a dollar's value of a commodity, or 
 the first ratio in the size term. The values of these make coefficients by 
-industry are represented in Figure \ref{fig:maketable}.
+industry are represented in the figure below.
 
 The second ratio in the size term comes from the 2012 county business patterns 
 file. This data contains the count of employees in each industry in each county.
@@ -71,10 +71,7 @@ is missing a count in a county for an industry and the missing code indicates
 between zero and 19 employees exist, the program treats this as if there were 
 ten employees.
 
-<div class="figure">
-<img src="./images/maketable-1.png" alt="Proportion of commodity  (SCTG) made by industry.\label{fig:maketable}"  />
-<p class="caption">Proportion of commodity  (SCTG) made by industry.\label{fig:maketable}</p>
-</div>
+![](./images/maketable-1.png)
 
 ## Attraction-side 
 The CFS is a survey of shippers, and contains no data on the 
@@ -98,12 +95,9 @@ commodities from industry $A$ in proportion to industry $A$'s production of each
 commodity, a ratio we can calculate from the make coefficients above.^[This 
 assumption has less theoretical support than the efficient production hypothesis
 above.] The resulting ratios are known as _use_ coefficients, and are shown 
-graphically in Figure \ref{fig:usetable}.
+graphically in the figure below.
 
-<div class="figure">
-<img src="./images/usetable-1.png" alt="Proportion of commodity (SCTG) used by industries.\label{fig:usetable}"  />
-<p class="caption">Proportion of commodity (SCTG) used by industries.\label{fig:usetable}</p>
-</div>
+![](./images/usetable-1.png)
 
 The second part of the size term is the proportion of use industry employment in
 each county of a FAF region, calculated as in the production size terms. The one
@@ -137,10 +131,12 @@ where $\beta$ are the coefficients on the make or use end of the trip and $X_a$
 are the zone's socioeconomic variables. The coefficients are taken from the
 North Carolina statewide model.
 
-<div class="figure">
-<img src="./images/coef_local-1.png" alt="Local make and use coefficients.\label{fig:local}"  />
-<p class="caption">Local make and use coefficients.\label{fig:local}</p>
-</div>
+
+```
+## Joining by: c("Industry", "commodity")
+```
+
+![](./images/coef_local-1.png)
 
 The regression coefficients are reasonable, with most trucks originating in 
 zones with industrial employment and destined for zones with retail or 

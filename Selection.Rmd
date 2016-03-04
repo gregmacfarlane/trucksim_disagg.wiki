@@ -1,7 +1,6 @@
 ---
 output: 
   html_document: 
-    fig_caption: yes
     keep_md: yes
 ---
 ```{r setup, echo = FALSE}
@@ -74,7 +73,7 @@ of the firm making the shipment, the commodity shipped, and the shipment's
 monetary value. From this, an analyst can calculate the inferred probability of 
 workers in a particular industry shipping a dollar's value of a commodity, or 
 the first ratio in the size term. The values of these make coefficients by 
-industry are represented in Figure \ref{fig:maketable}.
+industry are represented in the figure below.
 
 The second ratio in the size term comes from the 2012 county business patterns 
 file. This data contains the count of employees in each industry in each county.
@@ -84,18 +83,15 @@ is missing a count in a county for an industry and the missing code indicates
 between zero and 19 employees exist, the program treats this as if there were 
 ten employees.
 
-```{r maketable, fig.height=7, fig.width=6.5, fig.cap="Proportion of commodity  (SCTG) made by industry.\\label{fig:maketable}", echo = FALSE} 
+```{r maketable, echo = FALSE} 
 maketable <- readRDS("../data/io/makecoefs.rds") 
 
 ggplot(maketable %>% filter(makecoef >  0.01),  
        aes(x = sctg, y = naics, size = round(makecoef, 1))) + 
-  geom_point(stat = "identity", color = "deepskyblue4") + 
+  geom_point(stat = "identity") + 
   scale_size("Make coefficient") + 
   theme_bw() +
-  theme(
-    axis.text.x = element_text(
-      vjust = grid::unit(rep(c(-1, 0.5), length.out = 43), "points")), 
-    legend.position = "top" ) + 
+  theme(axis.text.x=element_text(angle = 90), legend.position = "top") + 
   xlab("SCTG") + ylab("NAICS")
 ```
 
@@ -121,15 +117,15 @@ commodities from industry $A$ in proportion to industry $A$'s production of each
 commodity, a ratio we can calculate from the make coefficients above.^[This 
 assumption has less theoretical support than the efficient production hypothesis
 above.] The resulting ratios are known as _use_ coefficients, and are shown 
-graphically in Figure \ref{fig:usetable}.
+graphically in the figure below.
 
-```{r usetable, fig.height=7, fig.width=6.5, fig.cap="Proportion of commodity (SCTG) used by industries.\\label{fig:usetable}", echo = FALSE} 
+```{r usetable, echo = FALSE} 
 usetable <- readRDS("../data/io/usecoefs.rds") %>% 
   mutate(naics = ifelse(naics == "", "Consumers", naics))
 
 ggplot(usetable %>% filter(usecoef > 0.01), 
        aes(y = sctg, x = naics, size = round(usecoef, 1))) + 
-  geom_point(stat = "identity", color = "indianred3") +  
+  geom_point(stat = "identity") +  
   scale_size("Use coefficient") + 
   theme_bw() + 
   theme(axis.text.x=element_text(angle = 90), legend.position = "top") + 
@@ -169,7 +165,7 @@ where $\beta$ are the coefficients on the make or use end of the trip and $X_a$
 are the zone's socioeconomic variables. The coefficients are taken from the
 North Carolina statewide model.
 
-```{r coef_local, echo = FALSE, message = FALSE, fig.height=8, fig.width=6.5, fig.cap="Local make and use coefficients.\\label{fig:local}"} 
+```{r coef_local} 
 ml <- read_csv("../data/io/make_local.csv") %>% 
   gather(commodity, Make, -Industry) 
 ul <- read_csv("../data/io/use_local.csv") %>% 

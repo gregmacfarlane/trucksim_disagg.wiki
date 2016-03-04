@@ -1,20 +1,20 @@
 
 
-# Limitations 
-Adopting a simulation framework provides many advantages in terms 
-of writing clear and intuitive computer code, incorporating activity-based 
-decision structures, and preparing outputs for advanced assignment 
-methodologies. Nevertheless, This path required some design decisions that are 
+# Limitations
+Adopting a simulation framework provides many advantages in terms
+of writing clear and intuitive computer code, incorporating activity-based
+decision structures, and preparing outputs for advanced assignment
+methodologies. Nevertheless, This path required some design decisions that are
 based in judgement but not on data, and may need to be revisited in the future.
 
 Flows less than a quarter of a truck load are discarded, and all other flows are
-rounded up to a whole number. It would be equally justified to round all flows 
-down to a whole number, or consolidate multiple small flows into a single truck 
+rounded up to a whole number. It would be equally justified to round all flows
+down to a whole number, or consolidate multiple small flows into a single truck
 configuration. We expect the consequences of this assumption are minimal, though
 we have not performed exhaustive sensitivity tests.
 
-Empty trucks travel between FAF regions based on the FAF traffic analysis 
-methodology; more advanced methodologies such has matrix balancing are not used 
+Empty trucks travel between FAF regions based on the FAF traffic analysis
+methodology; more advanced methodologies such has matrix balancing are not used
 in an effort to be simple and transparent, though they may be more theoretically
 justified.
 
@@ -30,10 +30,7 @@ some days one or more trucks could be. Figure \ref{fig_binom} shows the
 frequency of different truck values at these probabilities in 10,000 repeated
 simulations.
 
-<div class="figure">
-<img src="./images/rbinom-1.png" alt="Number of trucks in 10,000 simulated days at 100 trucks per year.\label{fig_binom}"  />
-<p class="caption">Number of trucks in 10,000 simulated days at 100 trucks per year.\label{fig_binom}</p>
-</div>
+![](./images/rbinom-1.png)
 
 A consequence of this is the possibility of outlying simulations, and the need
 to test outputs for sensitivity to random variation. In principal major highway
